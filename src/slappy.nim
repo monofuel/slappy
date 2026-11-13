@@ -612,6 +612,10 @@ proc pump*(ss: StreamingSource) =
       ss.queuedBuffers.del(idx)
     dec processed
 
+proc sampleOffset*(ss: StreamingSource): int32 =
+  ## Get consumed PCM sample frames relative to the current queue head.
+  alGetSourcei(ss.sourceId, AL_SAMPLE_OFFSET, addr result)
+
 proc playing*(ss: StreamingSource): bool =
   ## Returns true when the streaming source is currently playing.
   var state: ALenum
